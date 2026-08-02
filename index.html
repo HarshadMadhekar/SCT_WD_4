@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskCraft Pro - Premium Glassmorphism To-Do & Task Management Application built with Vanilla HTML5, CSS3, and JavaScript by Harshad Madhekar.">
+    <meta name="keywords" content="To-Do List, Task Manager, Glassmorphism, JavaScript, Web App, Productivity">
+    <meta name="author" content="Harshad Madhekar">
+    <title>TaskCraft Pro | Premium Task Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Gradient Orbs -->
+    <div class="bg-gradient-orb orb-1"></div>
+    <div class="bg-gradient-orb orb-2"></div>
+    <div class="bg-gradient-orb orb-3"></div>
+
+    <div class="app-wrapper">
+        <!-- Application Header -->
+        <header class="app-header glass-card">
+            <div class="brand-container">
+                <div class="brand-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>TaskCraft <span class="badge-pro">PRO</span></h1>
+                    <p class="subtitle">Elevate Your Productivity</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggleBtn" class="icon-btn glass-hover" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </button>
+
+                <!-- Clear Completed Button -->
+                <button id="clearCompletedBtn" class="btn btn-secondary glass-hover" title="Clear All Completed Tasks">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18"/>
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                    <span>Clear Completed</span>
+                </button>
+
+                <!-- Add Task Primary Button -->
+                <button id="openAddModalBtn" class="btn btn-primary btn-glow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Task</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Metrics Banner -->
+        <section class="dashboard-banner">
+            <div class="metrics-grid">
+                <!-- Total Tasks -->
+                <div class="metric-card glass-card">
+                    <div class="metric-icon total">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <line x1="7" y1="8" x2="17" y2="8"/>
+                            <line x1="7" y1="12" x2="17" y2="12"/>
+                            <line x1="7" y1="16" x2="13" y2="16"/>
+                        </svg>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-value" id="totalTasksCount">0</span>
+                        <span class="metric-label">Total Tasks</span>
+                    </div>
+                </div>
+
+                <!-- Pending Tasks -->
+                <div class="metric-card glass-card">
+                    <div class="metric-icon pending">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-value" id="pendingTasksCount">0</span>
+                        <span class="metric-label">Pending</span>
+                    </div>
+                </div>
+
+                <!-- Completed Tasks -->
+                <div class="metric-card glass-card">
+                    <div class="metric-icon completed">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-value" id="completedTasksCount">0</span>
+                        <span class="metric-label">Completed</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Card -->
+                <div class="metric-card glass-card progress-metric-card">
+                    <div class="progress-info">
+                        <div class="progress-text-container">
+                            <span class="metric-label">Overall Progress</span>
+                            <span class="progress-percentage" id="progressPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Add Form Card (Inline Desktop Friendly) -->
+        <section class="quick-add-section glass-card">
+            <form id="quickAddForm" class="quick-add-form">
+                <div class="input-group search-style">
+                    <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    <input type="text" id="quickTaskTitle" placeholder="Add a new task... (Press Enter to save)" required autocomplete="off">
+                </div>
+                
+                <div class="quick-inputs-row">
+                    <div class="input-field-compact">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <input type="date" id="quickDueDate">
+                    </div>
+
+                    <div class="input-field-compact">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <input type="time" id="quickDueTime">
+                    </div>
+
+                    <div class="input-field-compact select-compact">
+                        <select id="quickPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field-compact select-compact">
+                        <select id="quickCategory">
+                            <option value="General">General</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Study">Study</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-icon-only" title="Add Task">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Main Task Management Controls & Lists -->
+        <main class="main-content glass-card">
+            <!-- Toolbar: Tabs, Search, Sort & Filters -->
+            <div class="toolbar">
+                <!-- Status Navigation Tabs -->
+                <nav class="status-tabs" aria-label="Task Status Filter">
+                    <button class="tab-btn active" data-tab="all">
+                        <span>All Tasks</span>
+                        <span class="tab-badge" id="tabAllBadge">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="pending">
+                        <span>Pending</span>
+                        <span class="tab-badge" id="tabPendingBadge">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="completed">
+                        <span>Completed</span>
+                        <span class="tab-badge" id="tabCompletedBadge">0</span>
+                    </button>
+                </nav>
+
+                <!-- Filter Controls Group -->
+                <div class="filter-controls">
+                    <!-- Instant Live Search Bar -->
+                    <div class="search-box">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search tasks..." autocomplete="off">
+                        <button id="clearSearchBtn" class="clear-search-btn hidden" title="Clear search">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Priority Filter Dropdown -->
+                    <div class="filter-dropdown">
+                        <select id="priorityFilterSelect" aria-label="Filter by priority">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </div>
+
+                    <!-- Sorting Options Selector -->
+                    <div class="sort-dropdown">
+                        <svg class="sort-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m3 16 4 4 4-4"/>
+                            <path d="M7 20V4"/>
+                            <path d="m21 8-4-4-4 4"/>
+                            <path d="M17 4v16"/>
+                        </svg>
+                        <select id="sortSelect" aria-label="Sort tasks">
+                            <option value="dueDate">Sort by Due Date</option>
+                            <option value="dueTime">Sort by Due Time</option>
+                            <option value="alphabetical">Sort A - Z</option>
+                            <option value="priority">Sort by Priority</option>
+                            <option value="createdAt" selected>Sort by Created Date</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Cards Dynamic Container -->
+            <div id="taskList" class="task-list" aria-live="polite">
+                <!-- Task Items are rendered dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty State Illustration & Message -->
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-state-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <path d="M9 13h6"/>
+                        <path d="M9 17h3"/>
+                    </svg>
+                </div>
+                <h3 id="emptyStateTitle">No tasks found</h3>
+                <p id="emptyStateSub">Get started by creating your first task above!</p>
+                <button id="emptyStateAddBtn" class="btn btn-primary btn-glow margin-top-12">
+                    + Add New Task
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>TaskCraft Pro &copy; 2026 | Built with Vanilla HTML5, CSS3 & ES6 JS by <strong>Harshad Madhekar</strong></p>
+        </footer>
+    </div>
+
+    <!-- Modal 1: Detailed Add / Edit Task Modal -->
+    <div id="taskModal" class="modal-overlay hidden" aria-modal="true" role="dialog">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Task</h2>
+                <button id="closeModalBtn" class="icon-btn modal-close-btn" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="modalTaskForm" class="modal-form">
+                <input type="hidden" id="modalTaskId">
+
+                <!-- Title Input -->
+                <div class="form-group">
+                    <label for="modalTaskTitle">Task Title <span class="required">*</span></label>
+                    <input type="text" id="modalTaskTitle" placeholder="What needs to be done?" required autocomplete="off">
+                </div>
+
+                <!-- Description Input -->
+                <div class="form-group">
+                    <label for="modalTaskDesc">Description (Optional)</label>
+                    <textarea id="modalTaskDesc" rows="3" placeholder="Add additional details, notes, or links..."></textarea>
+                </div>
+
+                <!-- Row 1: Due Date & Time -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalDueDate">Due Date</label>
+                        <input type="date" id="modalDueDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalDueTime">Due Time</label>
+                        <input type="time" id="modalDueTime">
+                    </div>
+                </div>
+
+                <!-- Row 2: Priority & Category -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalPriority">Priority Level</label>
+                        <select id="modalPriority">
+                            <option value="low">🟢 Low Priority</option>
+                            <option value="medium" selected>🟡 Medium Priority</option>
+                            <option value="high">🔴 High Priority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalCategory">Category Tag</label>
+                        <select id="modalCategory">
+                            <option value="General">General</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Study">Study</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="modal-footer">
+                    <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="saveTaskBtn" class="btn btn-primary btn-glow">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal-overlay hidden" aria-modal="true" role="dialog">
+        <div class="modal-card glass-card modal-confirm">
+            <div class="confirm-icon warning">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+            </div>
+            <h2>Delete Task?</h2>
+            <p>Are you sure you want to delete <strong id="deleteTaskTitle">this task</strong>? This action cannot be undone.</p>
+            
+            <div class="modal-footer flex-center margin-top-20">
+                <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger btn-glow-danger">Yes, Delete Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Popup Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- JavaScript Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
